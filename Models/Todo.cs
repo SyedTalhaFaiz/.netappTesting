@@ -1,14 +1,15 @@
-﻿using System.ComponentModel.DataAnnotations;
+using System;
+using System.ComponentModel.DataAnnotations;
 
 namespace DotNetCoreSqlDb.Models
 {
-    public class Product
+    public class Todo
     {
-        public int Id { get; set; }
+        public int ID { get; set; }
 
-        public string Name { get; set; }
+        [Required]
+        public string Description { get; set; }
 
-        public decimal Price { get; set; }
+        public DateTime CreatedDate { get; set; } = DateTime.Now;
     }
 }
-
