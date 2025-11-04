@@ -1,25 +1,24 @@
-﻿using System.Diagnostics;
-using DotNetCoreSqlDb.Models;
 using Microsoft.AspNetCore.Mvc;
+using Microsoft.EntityFrameworkCore;
+using DotNetCoreSqlDb.Models;
+using System.Threading.Tasks;
 
 namespace DotNetCoreSqlDb.Controllers
 {
-    public class HomeController : Controller
+    public class ProductsController : Controller
     {
-        public IActionResult Index()
+        private readonly MyDatabaseContext _context;
+
+        public ProductsController(MyDatabaseContext context)
         {
-            return View();
+            _context = context;
         }
 
-        public IActionResult Privacy()
+        public async Task<IActionResult> Index()
         {
-            return View();
-        }
-
-        [ResponseCache(Duration = 0, Location = ResponseCacheLocation.None, NoStore = true)]
-        public IActionResult Error()
-        {
-            return View(new ErrorViewModel { RequestId = Activity.Current?.Id ?? HttpContext.TraceIdentifier });
+            var products = await _context.Products.ToListAsync();
+            return View(products);
         }
     }
 }
+

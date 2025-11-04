@@ -1,15 +1,15 @@
-﻿#nullable disable
 using Microsoft.EntityFrameworkCore;
 
 namespace DotNetCoreSqlDb.Models
 {
     public class MyDatabaseContext : DbContext
     {
-        public MyDatabaseContext (DbContextOptions<MyDatabaseContext> options)
+        public MyDatabaseContext(DbContextOptions<MyDatabaseContext> options)
             : base(options)
         {
         }
 
-        public DbSet<DotNetCoreSqlDb.Models.Todo> Todo { get; set; }
+        public DbSet<Todo> Todo { get; set; }
+        public DbSet<Product> Products { get; set; }
     }
 }
