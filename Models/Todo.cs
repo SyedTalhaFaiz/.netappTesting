@@ -2,15 +2,13 @@
 
 namespace DotNetCoreSqlDb.Models
 {
-    public class Todo
+    public class Product
     {
-        public int ID { get; set; }
-        public string Description { get; set; } = default!;
+        public int Id { get; set; }
 
-        [Display(Name = "Created Date")]
-        [DataType(DataType.Date)]
-        [DisplayFormat(DataFormatString = "{0:yyyy-MM-dd}", ApplyFormatInEditMode = true)]
-        public DateTime CreatedDate { get; set; }
+        public string Name { get; set; }
+
+        public decimal Price { get; set; }
     }
 }
 
